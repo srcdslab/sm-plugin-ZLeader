@@ -1047,7 +1047,7 @@ public int LeaderMenuHandler(Menu menu, MenuAction action, int param1, int param
 			char info[64];
 			menu.GetItem(param2, info, sizeof(info));
 
-			if (!ZR_IsClientZombie(param1)) {
+			if (IsPlayerAlive(param1) && !ZR_IsClientZombie(param1)) {
 				if (strcmp(info, "follow", false) == 0) {
 					if (g_iClientSprite[param1] != SP_FOLLOW) {
 						RemoveSpriteFollow(param1);
